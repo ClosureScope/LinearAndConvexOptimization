@@ -1331,7 +1331,9 @@ All norms are Euclidean norm in this section.
 
   $d_k$ is a descent direction $<=> d_k^T nabla f(x_k) < 0$
 ]
-#strategy[Gradient Descent Algorithm][
+#strategy[Gradient Descent][GD][
+
+  initialization $x <- x_0 in RR^n$
 
   while $norm(nabla f (x)) > delta$ do
 
@@ -1389,7 +1391,7 @@ All norms are Euclidean norm in this section.
 
 #lemma[Descent Lemma][
 
-  For $L$-smooth $f$, the sequence ${x_k}$ produced by gradient descent satisfies
+  $f$ is $L$-smooth, the sequence ${x_k}$ produced by gradient descent satisfies
   $ f(x_(k+1)) <= f(x_k) - eta (1 - (L eta)/2) norm(nabla f(x_k))^2 $
 ]
 #proof[][
@@ -1516,3 +1518,101 @@ All norms are Euclidean norm in this section.
   $Q succ 0$
   $ kappa(Q) = (lambda_max (Q)) / (lambda_min (Q)) $
 ]
+#note[][
+  - If $kappa(Q)$ is small, the problem is well-conditioned, convergence is fast
+  - If $kappa(Q)$ is large, the problem is ill-conditioned, convergence is slow
+]
+== Line Search
+#strategy[Gradient Descent with Exact Line Search][
+
+  initialization $x <- x_0 in RR^n$
+
+  while $norm(nabla f (x)) > delta$ do
+
+  #h(2em) #text(fill: red)[$eta <- arg min_s f(x - s nabla f(x))$]
+
+  #h(2em) $x <- x - eta nabla f(x)$
+
+  end while
+
+  return x
+]
+
+#theorem[Convergence Analysis][
+
+  $f$ is $m$-strongly convex and $L$-smooth, the sequence ${x_k}$ produced by gradient descent with exact line search satisfies
+  $ f(x_k) - f(x^*) <= (1 - m/L)^k [f(x_0) - f(x^*)] $
+]
+#proof[][
+
+  By descent lemma,
+  $ f(x_k - s nabla f(x_k)) - f(x_k) <= -s (1- (L s)/2) norm(nabla f (x_k))^2 $
+  Minimize over $s$ on both sides,
+  $ f(x_(k+1)) - f(x_k) <= -1/(2 L) norm(nabla f (x_k)) $
+  By bound on suboptimality gap,
+  $ f(x_k) - f(x^*) <= 1/(2m) norm(nabla f (x_k))^2 $
+  Eliminate $norm(nabla f(x_k))$
+  $ f(x_(k+1)) - f(x^*) <= (1 - m / L) [f(x_k) - f(x^*)] $
+]
+
+#strategy[Gradient Descent with Backtracking Line Search][
+
+  initialization $x <- x_0 in RR^n$
+
+  while $norm(nabla f (x)) > delta$ do
+
+  #text(fill: red)[
+    #h(2em) $eta <- eta_0$
+
+    #h(2em) while $f(x - eta nabla f(x)) > f(x) - alpha eta norm(nabla f (x))^2$ do
+
+    #h(2em) #h(2em) $eta <- beta eta$
+
+    #h(2em) end while]
+
+  #h(2em) $x <- x - eta nabla f(x)$
+
+  end while
+
+  return x
+]
+
+
+#theorem[Convergence Analysis][
+
+  $f$ is $m$-strongly convex and $L$-smooth, the sequence ${x_k}$ produced by gradient descent with backtracking line search satisfies
+  $ f(x_k) - f(x^*) <= c^k [f(x_0) - f(x^*)] $
+  $ c = 1 - min{2 m alpha eta_0, (4 m beta alpha (1 - alpha)) / L} $
+]
+
+#proof[][
+
+  By descent lemma,
+  $ f(x_k - eta nabla f(x_k)) <= f(x_k) -eta (1- (L eta)/2) norm(nabla f (x_k))^2 $
+  When the inner loop does not terminate,
+  $ f(x_k - eta nabla f(x_k)) > f(x_k) - alpha eta norm(nabla f (x_k))^2 $
+  This yields
+  $ eta > (2(1-alpha))/L $
+  $ eta_k >= eta_"lb" =^Delta min{eta_0, (2 beta (1-alpha)) / L} $
+  Lower bound the improvement in the $k$-th interation
+  $ f(x_(k+1)) - f(x_k) <= - alpha eta_k norm(nabla f (x_k))^2 <= - alpha eta_"lb" norm(nabla f (x_k))^2 $
+  By bound on suboptimality gap,
+  $ f(x_k) - f(x^*) <= 1/(2m) norm(nabla f (x_k))^2 $
+  Eliminate $norm(nabla f(x_k))$
+  $ f(x_(k+1)) - f(x^*) <= (1 - 2 m alpha eta_"lb") [f(x_k) - f(x^*)] = c [f(x_k) - f(x^*)] $
+]
+
+= Newton's Method
+#strategy[Newton's Method][
+
+  initialization $x <- x_0 in RR^n$
+
+  while $norm(nabla f (x)) > delta$ do
+
+  #h(2em) $x <- x - #text(fill: red)[$[nabla^2 f(x)]^(-1)$] nabla f(x)$
+
+  end while
+
+  return x
+]
+#note[][Newton's method is affine invariant.]
