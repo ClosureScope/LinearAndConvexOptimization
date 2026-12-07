@@ -1406,12 +1406,12 @@ All norms are Euclidean norm in this section.
   $f$ is $L$-smooth, $0 < eta <= 1/L$
   $ f(x_k) - f(x_(k + 1)) >= eta / 2 norm(nabla f(x_k))^2 $
 ]
-#theorem[Convergence Analysis][
+#theorem[Convergence Analysis][Gradient Descent][
 
   If $f$ is convex and $L$-smooth, $eta in (0, 1/L]$, the sequence ${x_k}$ produced by the gradient descent algorithm satisfies
   $ f(x_k) - f(x^*) <= norm(x_0 - x^*)^2 / (2 eta k) $
+  #note[Convergence Rate][$O(1/k)$]
 ]
-
 #proof[][
   $
     norm(x_(k+1) - x^*)^2 - norm(x_k - x^*)^2 & = norm(x_k - eta nabla f(x_k) - x^*)^2 - norm(x_k - x^*)^2 \
@@ -1482,11 +1482,12 @@ All norms are Euclidean norm in this section.
   $ min_y f(y) >= min_y [f(x) + nabla f(x)^T (y - x) + m/2 norm(y - x)^2] $
   $ f(x^*) >= f(x) - 1/(2 m) norm(nabla f (x))^2 $
 ]
-#theorem[Convergence Analysis][
+#theorem[Convergence Analysis][Gradient Descent][
 
   $f$ is $m$-strongly convex and $L$-smooth, $eta in (0, 1/L]$, the sequence ${x_k}$ produced by the gradient descent algorithm satisfies
   $ f(x_k) - f(x^*) <= (1-m eta)^k [f(x_0) - f(x^*)] $
   $ norm(x_k - x^*)^2 <= (1 - m eta)^k norm(x_0 - x^*)^2 $
+  #note[Convergence Rate][$O(c^k)$]
 ]
 #proof[][
 
@@ -1538,10 +1539,11 @@ All norms are Euclidean norm in this section.
   return x
 ]
 
-#theorem[Convergence Analysis][
+#theorem[Convergence Analysis][Gradient Descent with Exact Line Search][
 
   $f$ is $m$-strongly convex and $L$-smooth, the sequence ${x_k}$ produced by gradient descent with exact line search satisfies
   $ f(x_k) - f(x^*) <= (1 - m/L)^k [f(x_0) - f(x^*)] $
+  #note[Convergence Rate][$O(c^k)$]
 ]
 #proof[][
 
@@ -1578,11 +1580,12 @@ All norms are Euclidean norm in this section.
 ]
 
 
-#theorem[Convergence Analysis][
+#theorem[Convergence Analysis][Gradient Descent with Backtracking Line Search][
 
   $f$ is $m$-strongly convex and $L$-smooth, the sequence ${x_k}$ produced by gradient descent with backtracking line search satisfies
   $ f(x_k) - f(x^*) <= c^k [f(x_0) - f(x^*)] $
   $ c = 1 - min{2 m alpha eta_0, (4 m beta alpha (1 - alpha)) / L} $
+  #note[Convergence Rate][$O(c^k)$]
 ]
 
 #proof[][
@@ -1616,3 +1619,184 @@ All norms are Euclidean norm in this section.
   return x
 ]
 #note[][Newton's method is affine invariant.]
+#theorem[Convergence Analysis][Newton's Method][
+
+  $f$ is $m$-strongly convex, $nabla^2 f$ is $M$-Lipschitz continuous, the sequence ${x_k}$ produced by Newton's method satisfies
+  $ norm(x_(k+1) - x^*) <= M / (2 m) norm(x_k - x^*)^2 $
+  #note[Convergence Rate][$O(c^2^k)$]
+]
+#note[][Newton's method does not guarantee global convergence.]
+#proof[][
+  $
+    norm(x_(k+1) - x^*)
+    &= norm(x_k - x^* - [nabla^2 f(x_k)]^(-1) [nabla f(x_k) - nabla f(x^*)]) \
+    &<= norm([nabla^2 f(x_k)]^(-1)) dot norm(nabla f(x^*) - nabla f(x_k) - nabla^2 f(x_k) (x^* - x_k)) \
+    &= norm([nabla^2 f(x_k)]^(-1)) dot norm(integral_0^1 [nabla^2 f(x_k + t (x^* - x_k)) - nabla^2 f(x_k)] (x^* - x_k) dif t) \
+    &<= norm([nabla^2 f(x_k)]^(-1)) dot norm(integral_0^1 norm([nabla^2 f(x_k + t (x^* - x_k)) - nabla^2 f(x_k)] (x^* - x_k)) dif t) \
+    &<= norm([nabla^2 f(x_k)]^(-1)) dot integral_0^1 norm(nabla^2 f(x_k + t (x^* - x_k)) - nabla^2 f(x_k)) dot norm(x^* - x_k) dif t \
+    &<= norm([nabla^2 f(x_k)]^(-1)) dot integral_0^1 M t norm(x^* - x_k)^2 dif t \
+    &= norm([nabla^2 f(x_k)]^(-1)) dot M/2 norm(x^* - x_k)^2 \
+    &<= M/(2m) norm(x_k - x^*)^2
+  $
+]
+
+#strategy[Damped Newton's Method][
+
+  initialization $x <- x_0 in RR^n$
+
+  while $norm(nabla f (x)) > delta$ do
+
+  #h(2em) $d <- -[nabla^2 f(x)]^(-1) nabla f(x)$
+
+  #text(fill: red)[
+    #h(2em) $eta <- 1$
+
+    #h(2em) while $f(x + eta d) > f(x) + alpha eta nabla f(x)^T d$ do
+
+    #h(2em) #h(2em) $eta <- beta eta$
+
+    #h(2em) end while]
+
+  #h(2em) $x <- x + eta d$
+
+  end while
+
+  return x
+]
+#theorem[Convergence Analysis][Damped Newton's Method][
+
+  $f$ is $m$-strongly convex and $L$-smooth, $nabla^2 f$ is $M$-Lipschitz. The sequence ${x_k}$ produced by damped Newton's method satisfies
+
+  $
+    f(x_k) - f(x^*) <= cases(
+      f(x_0) - f(x^*) - gamma k & "if" k <= k_0,
+      (2m^3)/(M^2) (1/2)^(2^(k-k_0+1)) & "if" k > k_0
+    )
+  $
+
+  where
+  $gamma = 2 alpha overline(alpha) beta zeta^2 m\/L^2$,
+  $zeta = min{1, 3(1 - 2 alpha)} m^2\/M$,
+  and $k_0$ is the number of steps until
+  $norm(nabla f(x_(k_0+1))) <= zeta$
+  #note[Convergence Rate][
+    + Damped Newton phase: linear decrease
+    + Pure Newton phase: $O(c^2^k)$
+  ]
+]
+#note[][Damped Newton's method guarantees global convergence.]
+= Proximal Gradient Descent
+$ f(x) = g(x) + h(x) $
+where
+- $g$ is convex and smmooth
+- $h$ is convex but not necessarily smooth
+
+#definition[Proximal Operator][
+  $ "prox"_h (y) = arg min_x {1/2 norm(x - y)^2_2 + h(x)} $
+]
+
+#strategy[Proximal Gradient Descent][
+
+  initialization $x <- x_0 in RR^n$
+
+  while stopping criterion not satisfied do
+
+  #h(2em) $x <- "prox"_(eta h) (x - eta nabla g(x))$
+
+  end while
+
+  return x
+]
+
+#proposition[Proximal Operator for $l_2$ Regularization][
+  $ "prox"_(lambda/2 norm(dot)_2^2)(y) = y / (1 + lambda) $
+]
+
+#proposition[Proximal Operator for $l_1$ Regularization][Soft-Thresholding Operator][
+  $
+    ["prox"_(lambda norm(dot)_1)(y)]_i = [S_lambda (y)]_i = cases(y_i - lambda quad& y_i > lambda, 0 quad& abs(y_i) <= lambda, y_i + lambda quad& y_i < -lambda)
+  $
+]
+#proposition[Lasso and ISTA][
+  $ min_w F(w) = 1/2 norm(X w - y)_2^2 + lambda norm(w)_1 $
+  The iterative soft-thresholding algorithm (*ISTA*):
+  $ w_(k+1) = S_(lambda eta) (w_k - eta X^T (X w_k - y)) $
+]
+
+#theorem[Convergence Analysis][Proximal Gradient Descent][
+
+  $f(x) = g(x) + h(x)$. $g$ is convex and $L$-smooth, $h$ is convex, $eta in (0, 1/L]$, the sequence ${x_k}$ produced by proximal gradient descent satisfies $f(x_(k+1)) <= f(x_k)$ and
+  $ f(x_k) - f(x^*) <= norm(x_0 - x^*)^2 / (2 eta k) $
+  #note[Convergence Rate][$O(1/k)$]
+  If, in addition, $g$ is $m$-strongly convex,
+  $ norm(x_k - x^*)^2_2 <= (1- m eta)^k norm(x_0 - x^*)^2_2 $
+  #note[Convergence Rate][$O(c^k)$]
+]
+
+= Langrange Condition
+*Problems with Affine Equality Constraints (AEC)*
+$ min_x f(x) $
+$ A x = b $
+#lemma[][
+
+  If $x^*$ is a minimum of AEC, then
+  $ nabla f(x^*)^T v >= 0 $
+  for all feasible direction $v$, i.e. $v in "Null"(A)$
+
+]
+
+#corollary[][
+
+  If $x^*$ is a minimum of AEC, then
+  $ nabla f(x^*)^T v = 0 $
+  for all $v in "Null"(A)$, i.e. $nabla f(x^*) perp "Null"(A)$
+]
+#proof[][
+  $forall v in "Null"(A), -v in "Null"(A)$
+  $ nabla f(x^*)^T v >= 0, - nabla f(x^*)^T v >= 0 $
+  $ nabla f(x^*)^T v = 0 $
+]
+#definition[Lagrangian][
+  $ cal(L)(x, lambda) = f(x) + lambda^T (A x - b) = f(x) + sum_(i=1)^k lambda_i (a_i^T x - b_i) $
+]
+
+#theorem[Langrange Condition][
+
+  If $x^*$ is a local minimum of AEC, then $exists lambda^* = (lambda_1^*, dots, lambda_k^*)$
+  $ nabla f(x^*) + A^T lambda^* = nabla f(x^*) + sum_(i=1)^k lambda_i^* a_i = 0 $
+  $ nabla cal(L) (x^*, lambda^*) = 0 $
+]
+#proof[][
+  $ nabla f(x^*) perp "Null"(A) => nabla f(x^*) in "Range"(A^T) $
+  $ nabla_x cal(L) (x^*, lambda^*) = nabla f(x^*) + A^T lambda^* = 0 $
+  $ nabla_lambda cal(L) (x^*, lambda^*) = A x^* - b = 0 $
+]
+
+#theorem[Sufficiency of Lagrange Condition for Convex Problems][
+
+  AEC is convex i.e. $f$ is convex.
+  $ nabla cal(L) (x^*, lambda^*) = 0 $
+  then $x^*$ is a global minimum of AEC.
+]
+#proof[][
+  $ nabla f(x^*)^T (x - x^*) = - lambda^*^T A (x^* - x) = - lambda^*^T (b - b) = 0 $
+]
+*Problems with General Equality Constraints (GEC)*
+$ min_x f(x) $
+$ h (x) = 0 $
+where $h(x) = (h_1 (x), dots, h_k (x))$\
+
+#definition[Feasible Direction][
+
+  $v$ is a feasible direction at $x_0 in Omega$ if it is the initial velocity $x'(0_+)$ of a feasible path $x(t) in Omega$ starting at $x_0$. The set of feasible directions is $F_x_0 Omega$
+]
+
+#proposition[][
+  $ F_x_0 Omega subset "Null"(h'(x_0)) $
+]
+#proof[][
+
+  $forall v in F_x_0 Omega, v = x'(0_+)$ for $x(t) in Omega$ with $x(0) = x_0$
+  $ h(x(t)) = 0 $
+  $ d/(d t)|_(t=0) h(x(t)) = h'(x(0)) x'(0) = h'(x_0) v = 0 $
+]
