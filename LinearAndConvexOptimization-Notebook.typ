@@ -1793,10 +1793,79 @@ where $h(x) = (h_1 (x), dots, h_k (x))$\
 
 #proposition[][
   $ F_x_0 Omega subset "Null"(h'(x_0)) $
+  #note[][In general,
+    $ F_x_0 Omega != "Null"(h'(x_0)) $
+  ]
 ]
 #proof[][
 
   $forall v in F_x_0 Omega, v = x'(0_+)$ for $x(t) in Omega$ with $x(0) = x_0$
   $ h(x(t)) = 0 $
   $ d/(d t)|_(t=0) h(x(t)) = h'(x(0)) x'(0) = h'(x_0) v = 0 $
+]
+#definition[Regular Point & Critical Point][
+
+  $x_0$ is a regular point if $h'(x_0)$ has full row rank, i.e. $nabla h_1 (x_0), dots, nabla h_k (x_0)$ are linearly independent.
+
+  $x_0$ is a critical point if it is not regular, i.e. $nabla h_1 (x_0), dots, nabla h_k (x_0)$ are linearly dependent.
+]
+
+#lemma[][If $x_0$ is a regular point, then for any $v$ s.t. $h'(x_0) v = 0$, there exists a local path $x(t)$ s.t. $h(x(t)) = 0, x(0) = x_0, x'(0) = v$]
+#proof[][
+  $ tilde(x)(t, alpha) = x_0 + t v + h'(x_0)^T alpha $
+  $ F(t, alpha) = h(tilde(x)(t, alpha)) = 0 $
+  $ F(0, 0) = 0 $
+  $ (partial F(0,0))/(partial alpha) = h'(x_0) h'(x_0)^T succ 0 $
+  since $h'(x_0)^T$ has full rank by regularity at $x_0$
+
+  By the implicit function theorem, $exists alpha = phi(t)$ for small $t$ s.t. $phi(0) = 0, F(t, phi(t)) = 0$
+  $
+    phi'(0) = - [(partial F(0,0))/(partial alpha)]^(-1) (partial F(0, 0))/(partial t) = - [(partial F(0,0))/(partial alpha)]^(-1) h'(x_0) v = 0
+  $
+  The path $x(t) = tilde(x)(t, phi(t))$ satisfies
+  $ x(0) = tilde(x)(0, 0) = x_0 $
+  $ x'(0) = v + h'(x_0)^T phi'(0) = v $
+]
+#definition[Lagrangian][
+  $ cal(L) (x, lambda) = f(x) + lambda^T h(x) = f(x) + sum_(i=1)^k lambda_i h_i (x) $
+]
+#theorem[Lagrange Condition][
+
+  If $x^*$ is a local minimum of GEC, and $x^*$ is a regular point of $h$, then $exists lambda^* = (lambda_1^*, dots, lambda_k^*)$
+  $ nabla f(x^*) + h'(x^*)^T lambda^* = nabla f(x^*) + sum_(i=1)^k lambda_i^* nabla h_i (x^*) = 0 $
+  $ nabla cal(L) (x^*, lambda^*) = 0 $
+]
+#strategy[][
+  To find the minimum, check regular points satisfying the Lagrange condition and feasible critical points.
+]
+
+= KKT Conditions
+*ICP*
+$ min_x f(x) $
+$ h_i (x) = 0, i = 1, 2, dots, k $
+$ g_j (x) <= 0, j = 1, 2, dots, m $
+#definition[Active & Inactive Constraints][
+
+  $g_j$ is active at $x_0$ if $g_j (x_0) = 0$
+
+  $g_j$ is inactive at $x_0$ if $g_j (x_0) < 0$
+
+  $ J(x_0) = {j : g_j (x_0) = 0} $
+  is the set of indices of the active inequality constraints at $x_0$
+]
+#theorem[KKT Conditions][
+
+  If $x^*$ is a local minimum of ICP, and it is a regular point or all active constraints are affine, then $exists lambda_1^*, dots, lambda_k^*, mu_1^*, dots, mu_k^*$
+  + *Stationarity*
+    $ nabla f(x^*) + sum_(i=1)^k lambda_i^* nabla h_i (x^*) + sum_(j=1)^m mu_j^* nabla g_j (x^*) = 0 $
+
+  + *Dual Feasibility*
+    $ mu_j^* >= 0, quad j = 1, 2, dots, m $
+
+  + *Complementary Slackness*
+    $ mu_j^* g_j (x^*) = 0, quad j = 1, 2, dots, m $
+
+  + *Primal Feasibility*
+    $ h_i (x^*) = 0, quad i = 1, 2, dots, k $
+    $ g_j (x^*) <= 0, quad j = 1, 2, dots, m $
 ]
