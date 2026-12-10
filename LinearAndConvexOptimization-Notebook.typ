@@ -1869,3 +1869,23 @@ $ g_j (x) <= 0, j = 1, 2, dots, m $
     $ h_i (x^*) = 0, quad i = 1, 2, dots, k $
     $ g_j (x^*) <= 0, quad j = 1, 2, dots, m $
 ]
+
+#theorem[Sufficiency of KKT Conditions for Convex Problems][
+
+  For a convex problem i.e. $f, g_j$ are convex and $h_i$ are affine, if $x^*$ satisfies KKT conditions, then $x^*$ is a global minimum.
+]
+#proof[][
+
+  It suffices to show
+  $
+    nabla f(x^*)^T (x - x^*) &= - sum_i lambda_i^* nabla h_i (x^*)^T (x-x^*) - sum_(j in J(x^*)) mu_j^* nabla g_j (x^*)^T (x-x^*) >=0
+  $
+  It suffices to show $nabla h_i (x^*)^T (x - x^*) = 0$ and $nabla g_j (x^*)^T (x-x^*) <= 0$ for $j in J(x^*)$
+
+  Since $h_i (x) = a_i^T x - b_i$ is affine, $h_i (x) = h(x^*) = 0$ by feasibility,
+  $ nabla h_i (x^*)^T (x - x^*) = a_i^T (x - x^*) = h_i (x) - h(x^*) = 0 $
+
+  For $j in J(x^*)$, $g_j (x^*) = 0, g_j (x)<=0$. By the convexity of $g$,
+  $ nabla g_j (x^*)^T (x-x^*) <= g_j (x) - g_j (x^*) <= 0 $
+]
+#strategy[][To find the minimum, do a case-by-case analysis of all possible combinations of active/inactive inequality constraints, solve the corresponding KKT system and check all KKT conditions.]
