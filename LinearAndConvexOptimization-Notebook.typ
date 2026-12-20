@@ -12,6 +12,7 @@
     custom-font: ("JetBrains Mono", "Noto Sans SC"),
   ),
 )
+#set math.equation(numbering: none)
 
 = Introduction
 == Linear Least Squares Regression
@@ -89,25 +90,26 @@ $ xi >= 0 $
   $ f(x_1) <= f(x) <= f(x_2), forall x in K $
 ]
 
+#definition[Coercive][A function $f$ is called coercive if $f(x) -> + infinity$ as $norm(x) -> infinity$]
+
 #corollary[][
 
-  If $f$ if continuous on $RR^n$ and $f(x) -> + infinity$ as $norm(x) -> infinity$, then the global min exists
+  If $f$ if continuous on $RR^n$ and coercive, then the global min exists
   i.e. there exists $x^*$ s.t.
   $ f(x^*) <= f(x), forall x $
 ]
 
-#definition[Coercive][A function $f$ is called coercive if $f(x) -> + infinity$ as $norm(x) -> infinity$]
 
 #definition[Local Minimum][
 
-  $x^* in Omega$ is a local minimum of $f$ on $Omega$ if there exists $epsilon > 0$ s.t.
+  $x^* in Omega$ is a local minimum if $exists epsilon > 0$
   $ f(x^*) <= f(x), forall x in Omega inter B(x^*,epsilon) $
   $x^*$ is a strict local minimum if strict inequality holds for $x != x^*$
 ]
 == First-Order Condition for Unconstrained Problems
 #theorem[First-Order Necessary Condition for Unconstrained Problems][
 
-  If $x^*$ is a local minimum of $f$ and $f$ is differentiable at $x^*$, then its gradient at $x^*$ vanishes, i.e.
+  If $x^*$ is a local minimum and $f$ is differentiable,
   $ nabla f(x^*) = 0 $
 ]
 #proof[][
@@ -120,8 +122,7 @@ $ xi >= 0 $
 
 ]
 #definition[Stationary Point][
-
-  A point $x^*$ with $nabla f(x^*) = 0$ is called a stationary point of $f$]
+  $nabla f(x^*) = 0$]
 
 #theorem[First-Order Necessary Condition for Constrained Problems][
 
@@ -141,7 +142,7 @@ $ xi >= 0 $
 
 #theorem[Second-Order Necessary Condition][
 
-  If $f: RR^n -> RR$ is twice continuously differentiable and $x^*$ is a local minimum of $f$, then
+  If $x^*$ is a local minimum and $f$ is twice continuously differentiable,
   $ nabla^2 f(x^*) succ.eq 0 $
 ]
 #proof[][
@@ -151,7 +152,7 @@ $ xi >= 0 $
 ]
 #theorem[Second-Order Sufficient Condition][
 
-  Suppose $f$ is twice continuously differentiable. If
+  $f$ is twice continuously differentiable.
   + $nabla f(x^*) = 0$
   + $nabla^2 f(x^*) succ 0$
   then $x^*$ is a local minimum.
@@ -171,19 +172,20 @@ $ xi >= 0 $
 ]
 =
 == Convex Sets
+#note[][Often use notation $overline(theta) = 1 - theta$]
 #note[Lines, Line Segments and Rays][
 
   Given $x != y in RR^n$
-  - line $ theta x + (1 - theta) y, theta in RR $
-  - ray $ theta x + (1 - theta) y, theta >= 0 $
-  - line segment $ theta x + (1 - theta) y, 0 <= theta <= 1 $
+  - line $ theta x + overline(theta) y, theta in RR $
+  - ray $ theta x + overline(theta) y, theta >= 0 $
+  - line segment $ theta x + overline(theta) y, 0 <= theta <= 1 $
 ]
 
-#note[][Often use notation $overline(theta) = 1 - theta$]
+
 
 #definition[Convex Sets][
 
-  A set $C subset RR^n$ is convex if the line segment between any two points $x, y in C$ lies entirely in $C$, i.e.
+  $C$ is convex if
   $ x in C, y in C, theta in [0, 1] => theta x + overline(theta) y in C $
   i.e. $C$ is closed under convex combination.
 ]
@@ -196,7 +198,7 @@ $ xi >= 0 $
 
 #proposition[Set Intersection Preserves Convexity][
 
-  The intersection of an arbitrary collection of convex sets is convex.
+  The intersection of convex sets is convex.
 ]
 
 #note[Examples of Convex Sets][
@@ -238,7 +240,7 @@ $ xi >= 0 $
 
 #proposition[Affine Transformation Preserves Convexity][
 
-  If $C$ is convex, then $f(C)$ is convex.
+  If $C$ is convex, $f$ is an affine transformation, then $f(C)$ is convex.
 ]
 
 #proof[][
@@ -253,7 +255,7 @@ $ xi >= 0 $
 ]
 #proposition[Affine Transformation Preserves Convexity][
 
-  If $C$ is convex, then $f^(-1) (C)$ is convex.
+  If $C$ is convex, $f$ is an affine transformation, then $f^(-1) (C)$ is convex.
 ]
 
 #proof[][
@@ -276,7 +278,7 @@ $ xi >= 0 $
 
 #theorem[][
 
-  If $C$ is convex, and $x_i in C$, then any convex combination $sum_(i=1)^m theta_i x_i in C$
+  If $C$ is convex, $x_i in C$, then any convex combination $sum_(i=1)^m theta_i x_i in C$
 ]
 
 #proof[][
@@ -290,7 +292,7 @@ $ xi >= 0 $
 ]
 #definition[Convex Hull][
 
-  The convex hull of a set $S subset RR^n$, denoted $"conv" S$, is the smallest convex set containing $S$, i.e.
+  The convex hull of a set $S$, denoted $"conv" S$, is the smallest convex set containing $S$, i.e.
   + $S subset "conv" S$
   + $"conv" S$ is convex
   + If $S subset S^'$ and $S^'$ is convex, then $"conv" S subset S^'$
@@ -391,12 +393,11 @@ $ xi >= 0 $
 All norms are Euclidean norm in this section.
 #definition[Point-Set Distance][
 
-  Given a set $C subset RR^n$, the distance between a point $x$ and $C$ is
   $ "dist"(x, C) = inf_(z in C) norm(x - z) $
 ]
 #theorem[Projection][
 
-  If $C subset RR^n$ is nonempty, closed and convex, then for any $x$, there is a unique $hat(x) in C$ s.t.
+  If $C$ is nonempty, closed and convex, then $forall x$, there is a unique $hat(x) in C$ s.t.
   $ "dist"(x, C) = norm(x - hat(x)) $
   $hat(x)$ is called the projection of $x$ onto $C$ and denoted by $hat(x) = cal(P)_C (x)$
 ]
@@ -462,8 +463,6 @@ All norms are Euclidean norm in this section.
 ]
 #corollary[Nonexpansiveness of Projection][
 
-  The projection operator is nonexpansive, i.e.
-
   $ norm(cal(P)_C (x) - cal(P)_C (y)) <= norm(x - y) $
 ]
 #proof[][
@@ -522,7 +521,7 @@ All norms are Euclidean norm in this section.
 
 #theorem[Supporting Hyperplane Theorem][
 
-  If $C$ is nonempty, convex set in $RR^n$ and $x_0 in partial C$, then there exists $w in RR^n \\ {0}$ s.t.
+  If $C$ is nonempty, convex set and $x_0 in partial C$, then there exists $w in RR^n \\ {0}$ s.t.
   $ chevron(w"," x) <= chevron(w"," x_0), forall x in C $
   $P = {x: w^T x = w^T x_0}$ is called a supporting hyperplane to $C$ at $x_0$
 ]
@@ -612,16 +611,16 @@ All norms are Euclidean norm in this section.
 === Convex Functions
 #definition[Convex Functions][
 
-  $f: S subset RR^n -> RR$ is convex if
-  + its domain $"dom"f = S$ is a convex set
+  $f$ is convex if
+  + $"dom"f$ is convex
   + $forall x, y in S, theta in [0, 1]$, Jensen's inequality holds,
     $ f(theta x + overline(theta) y) <= theta f(x) + overline(theta) f(y) $
 ]
 
 #definition[Strictly Convex Functions][
 
-  $f: S subset RR^n -> RR$ is strictly convex if
-  + its domain $"dom"f = S$ is a convex set
+  $f$ is strictly convex if
+  + $"dom"f$ is convex
   + $forall x != y in S, theta in (0, 1)$,
     $ f(theta x + overline(theta) y) < theta f(x) + overline(theta) f(y) $
   #intuition[][
@@ -781,7 +780,9 @@ All norms are Euclidean norm in this section.
 
 #corollary[Optimality of Stationary Points][
 
-  If $nabla f(x^*) = 0$ for a convex function $f$, then $x^*$ is a global minimum. If $f$ is strictly convex, then $x^*$ is the unique global minimum.
+  If $nabla f(x^*) = 0$ for a convex function $f$, then $x^*$ is a global minimum.
+
+  If $f$ is strictly convex, then $x^*$ is the unique global minimum.
 ]
 
 #proof[][
@@ -828,7 +829,7 @@ All norms are Euclidean norm in this section.
 == Properties of Convex Functions
 #theorem[Local Minima Are Global Minima for Convex Functions][
 
-  Let $f$ be a convex function defined over a convex set $S$. If $x^*$ is a local minimum , it is also a global minimum.
+  $f$ is convex. If $x^*$ is a local minimum , it is also a global minimum.
 ]
 
 #proof[][
@@ -841,7 +842,7 @@ All norms are Euclidean norm in this section.
 ]
 #theorem[Global Minimum Is Unique For Strictly Convex Functions][
 
-  Let $f$ be a strictly convex function defined over a convex set $S$. If $x^* in S$ is a global minimum, then it is unique.
+  $f$ is strictly convex. If $x^*$ is a global minimum, then it is unique.
 ]
 
 #proof[][
@@ -997,8 +998,8 @@ All norms are Euclidean norm in this section.
   $ min_x f(x) $
   $ g_i (x) <= 0 $
   $ h_i (x) = 0 $
-  + $f, g_i$ are convex functions
-  + $h_i$ are affine functions
+  + $f, g_i$ are convex
+  + $h_i$ are affine
 ]
 #proposition[Properties of Convex Optimization Problems][
   - The set of solutions (global minima) $X_"opt"$ is convex
@@ -1688,7 +1689,7 @@ All norms are Euclidean norm in this section.
 = Proximal Gradient Descent
 $ f(x) = g(x) + h(x) $
 where
-- $g$ is convex and smmooth
+- $g$ is convex and smooth
 - $h$ is convex but not necessarily smooth
 
 #definition[Proximal Operator][
@@ -1832,8 +1833,13 @@ where $h(x) = (h_1 (x), dots, h_k (x))$\
 #theorem[Lagrange Condition][
 
   If $x^*$ is a local minimum of GEC, and $x^*$ is a regular point of $h$, then $exists lambda^* = (lambda_1^*, dots, lambda_k^*)$
-  $ nabla f(x^*) + h'(x^*)^T lambda^* = nabla f(x^*) + sum_(i=1)^k lambda_i^* nabla h_i (x^*) = 0 $
+  $ nabla f(x^*) + nabla h(x^*) lambda^* = nabla f(x^*) + sum_(i=1)^k lambda_i^* nabla h_i (x^*) = 0 $
   $ nabla cal(L) (x^*, lambda^*) = 0 $
+]
+#proof[][
+  $ nabla f(x^*) perp F_(x^*) Omega="Null"(h'(x^*)) => nabla f(x^*) in "Range"(nabla h(x^*)) $
+  $ nabla_x cal(L) (x^*, lambda^*) = nabla f(x^*) + nabla h(x^*) lambda^* = 0 $
+  $ nabla_lambda cal(L) (x^*, lambda^*) = h(x^*) = 0 $
 ]
 #strategy[][
   To find the minimum, check regular points satisfying the Lagrange condition and feasible critical points.
@@ -1889,3 +1895,225 @@ $ g_j (x) <= 0, j = 1, 2, dots, m $
   $ nabla g_j (x^*)^T (x-x^*) <= g_j (x) - g_j (x^*) <= 0 $
 ]
 #strategy[][To find the minimum, do a case-by-case analysis of all possible combinations of active/inactive inequality constraints, solve the corresponding KKT system and check all KKT conditions.]
+
+= Projected Gradient Descent
+
+#strategy[Projected Gradient Descent][
+
+  initialization $x <- x_0 in RR^n$
+
+  while $norm(g_k (x)) > delta$ do
+
+  #h(2em) $x <- #text(fill: red)[$cal(P)_Omega$] (x - eta nabla f(x))$
+
+  end while
+
+  return x
+]
+#lemma[Stopping Criterion][
+  $ x_(k+1) = x_k - eta_k g_k (x_k), g_k (x) = 1/eta_k (x - cal(P)_Omega (x - eta_k nabla f(x))) $
+  $f$ and $Omega$ is convex, $g_k (x^*) = 0$ iff $x^*$ is a minimum of $f$ over $Omega$
+  #note[][$g_k (x)$ plays a similar role as $nabla f(x)$]
+]
+#proof[][
+  $
+    g_k (x^*) = 0 & <=> x^* = cal(P)_Omega (x^* - eta_k nabla f(x^*)) \
+                  & <=> chevron.l x^* - eta_k nabla f(x^*) - x^*, z - x^* chevron.r <= 0, forall z in Omega \
+                  & <=> chevron.l nabla f(x^*), z - x^* chevron.r >= 0, forall z in Omega \
+                  & <=> x^* "is a miminum over" Omega
+  $
+]
+#proposition[Projection onto Box][
+  $ Omega = {x in RR^n : a <= x <= b} $
+  $ cal(P)_Omega (y) = min{b, max{a, y}} $
+]
+#proposition[Projection onto Affine Space][
+  $ Omega = {x in RR^n : A x = b} $
+  $ cal(P)_Omega (y) = y - A^T (A A^T)^(-1) (A y - b) $
+]
+#proposition[Projection onto $l_2$ Ball][
+  $ Omega = {x in RR^n : norm(x)_2 <= r]} $
+  $ cal(P)_Omega (y) = min{1, r/norm(y)_2} y $
+]
+#proposition[Projection onto Ellipsoid][
+  $ Omega = {x in RR^n : x^T Q x <= 1} $
+  $ cal(P)_Omega (y) = (I + 2 mu Q)^(-1) y $
+  - If $y in Omega$, then $mu = 0$.
+  - If $y in.not Omega$, then $mu$ satisfies $cal(P)_Omega (y)^T Q cal(P)_Omega (y) = 1$
+]
+#proposition[Projection onto $l_1$ Ball][
+  $ Omega = {x in RR^n : norm(x)_1 <= r} $
+  $ [cal(P)_Omega (y)]_i = "sgn"(y_i) (abs(y_i) - mu)^+ $
+
+  - If $y in Omega$, then $mu = 0$.
+  - If $y in.not Omega$,
+    $ sum_(i=1)^n (abs(y_i) - mu)^+ = r $
+
+    Sort $abs(y_i)$
+    $ abs(y_1) >= abs(y_2) >= dots >= abs(y_n) $
+
+    If exactly $k$ components remain nonzero after projection,
+
+    $ mu = (sum_(i=1)^k abs(y_i) - r) / k $
+
+    where $k$ satisfies
+    $ abs(y_(k+1)) <= mu < abs(y_k) $
+]
+
+#theorem[Convergence Analysis][Projected Gradient Descent][
+
+  $Omega$ is a nonempty convex set. $f$ is convex and $L$-smooth, $eta in (0, 1/L]$. The sequence ${x_k}$ produced by projected gradient descent satisfies $f(x_(k+1)) <= f(x_k)$ and
+  $ f(x_k) - f(x^*) <= norm(x^* - x_0)_2^2 / (2 eta k) $
+  #note[Convergence Rate][$O(1/k)$]
+  If $f$ is also $m$-strongly convex,
+  $ norm(x_k - x^*)_2^2 <= (1 - m eta)^k norm(x_0 - x^*)_2^2 $
+  #note[Convergence Rate][$O(c^k)$]
+]
+#proof[][
+
+  Projected gradient descent is a special case of proximal gradient descent, thus following the same result.
+]
+#definition[Indicator][
+  $ I_Omega (x) = cases(0 quad& x in Omega, + infinity quad& x in.not Omega) $
+]
+#proposition[][
+
+  Projected gradient descent is equivalent to proximal gradient descent with $h = I_Omega$]
+#proof[][
+  $
+    cal(P)_Omega (y) & = arg min_(x in Omega) 1/2 norm(x - y)_2^2 \
+                     & = arg min_x {1/2 norm(x - y)_2^2 + I_Omega (x)} \
+                     & = "prox"_I_Omega (y)
+  $
+  $
+    cal(P)_Omega (x - eta nabla f(x)) & = "prox"_I_Omega (x - eta nabla f(x)) \
+                                      & = "prox"_(eta I_Omega) (x - eta nabla f(x))
+  $
+]
+= Newton's Method for Equality Constrained Problems
+== Equality Constrained Convex QP
+$ min_x f(x) = 1/2 x^T Q x + g^T x + c $
+$ A x = b $
+where $Q in RR^(n times n), Q succ.eq 0, A in RR^(k times n), "rank"A = k$
+
+The KKT system is
+$ mat(Q, A^T; A, 0) mat(x^*; lambda^*) = mat(-g; b) $
+$K = mat(Q, A^T; A, 0)$ is called the KKT matrix
+#proposition[Nonsingularity of KKT Matrix][
+
+  The following conditions are equivalent
+  + $K$ is nonsingular
+  + QP has a unique minimum
+  + $F^T Q F succ 0, forall F in R^(n times (n-k)) "s.t." "Range"(F) = "Null"(A)$
+  + $A v = 0, v != 0 => v^T Q v > 0$ i.e. $Q$ is positive definite on the nullspace of $A$
+  + $"Null"(Q) inter "Null"(A) = {0}$ i.e. $Q$ and $A$ have no nontrivial common nullspace
+]
+== Newton's Method with Feasible Start
+
+#intuition[Linearization of Lagrange Condition][
+
+
+  $ nabla cal(L)(x^*, lambda^*) = mat(nabla f(x^*) + A^T lambda^*; A x^* - b) = mat(0; 0) $
+
+  $x^* = x + v$
+  $ mat(nabla f(x + v) + A^T lambda^*; A v) = mat(0; 0) $
+  $nabla f(x + v) approx nabla f(x) + nabla^2 f(x) v$
+  $ mat(nabla^2 f(x), A^T; A, 0) mat(v; lambda) = mat(-nabla f(x); 0) $
+]
+#strategy[Newton's Method with Feasible Start][
+
+  initialization $x <-$ #text(fill: red)[$x_0 in Omega$]
+
+  repeat
+
+  #text(fill: red)[
+    #h(2em) Compute Newton's direction $v$ by solving
+    $
+      mat(nabla^2 f(x), A^T; A, O) mat(v; lambda)
+      = mat(-nabla f(x); 0)
+    $
+  ]
+
+  #h(2em) $eta <- 1$
+  #h(1fr)
+
+  #h(2em) while $f(x + eta v) > f(x) + alpha eta nabla f(x)^T v$ do
+
+  #h(2em) #h(2em) $eta <- beta eta$
+
+  #h(2em) end while
+
+  #h(2em) $x <- x + eta v$
+
+  until #text(fill: red)[$norm(v) <= delta$]
+
+  return x
+]
+#lemma[Stopping Criterion][
+  $v = 0$ iff $x$ is optimal.
+]
+#proof[][
+  $ nabla f(x) + A^T lambda = -nabla^2 f(x) v $
+  $
+    x "is optimal" & <=> nabla f(x) + A^T lambda = 0 <=> nabla^2 f(x) v = 0 \
+                   & <=> v in "Null"(A) inter "Null"(nabla^2 f(x)) = {0} <=> v = 0
+  $
+]
+#proposition[][
+  $v$ is a descent direction of $f$ if $v != 0$.
+]
+#theorem[Convergence Analysis][Newton's Method with Feasible Start][
+
+  $f$ is $m$-strongly convex and $L$-smooth, $nabla^2 f$ is $M$-Lipschitz. The sequence ${x_k}$ produced by Newton's method with feasible start follows the same result as damped Newton's method.
+
+  #note[Convergence Rate][
+    + Damped Newton phase: linear decrease
+    + Pure Newton phase: $O(c^2^k)$
+  ]
+]
+== Newton's Method with Infeasible Start
+#intuition[Linearization of Lagrange Condition][
+
+  $ nabla cal(L)(x^*, lambda^*) = mat(nabla f(x^*) + A^T lambda^*; A x^* - b) = mat(0; 0) $
+
+  $x^* = x + v$, $lambda^* = lambda + w$
+  $ mat(nabla f(x + v) + A^T (lambda + w); A (x + v) - b) = mat(0; 0) $
+  $nabla f(x + v) approx nabla f(x) + nabla^2 f(x) v$
+
+  $ mat(nabla^2 f(x), A^T; A, 0) mat(v; w) = -mat(nabla f(x) + A^T lambda; A x - b) $
+]
+
+#strategy[Newton's Method with Infeasible Start][
+
+  initialization $x <- x_0$, #text(fill: red)[$lambda <- lambda_0$]
+
+  repeat
+
+  #h(2em) Compute $v$, #text(fill: red)[$w$] by solving
+  $
+    mat(nabla^2 f(x), A^T; A, O) mat(v; w)
+    = #text(fill: red)[$-mat(nabla f(x) + A^T lambda; A x - b)$]
+  $
+
+  #h(2em) $eta <- 1$
+  #h(1fr)
+
+  #h(2em) while #text(fill: red)[$norm(nabla cal(L)(x + eta v, lambda + eta w)) > (1 - alpha eta) norm(nabla cal(L)(x, lambda))$] do
+
+  #h(2em) #h(2em) $eta <- beta eta$
+
+  #h(2em) end while
+
+  #h(2em) $x <- x + eta v$, #text(fill: red)[$lambda <- lambda + eta w$]
+
+  until #text(fill: red)[$A x = b$ and $norm(nabla cal(L)(x, lambda)) <= delta$]
+
+  return x
+]
+#proposition[][
+
+  $v$ is not necessarily a descent direction of $f$.
+
+  $(v, w)$ is a descent direction of $norm(nabla cal(L))$ if $(v, w) != 0$.
+]
+= Barrier Method
