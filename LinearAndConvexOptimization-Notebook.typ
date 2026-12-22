@@ -2117,3 +2117,128 @@ $K = mat(Q, A^T; A, 0)$ is called the KKT matrix
   $(v, w)$ is a descent direction of $norm(nabla cal(L))$ if $(v, w) != 0$.
 ]
 = Barrier Method
+*ICP*
+$ min_x f(x) $
+$ A x = b $
+$ g_j (x) <= 0, quad j = 1, 2, dots, m $
+$f, g_j$ are smooth and convex.
+
+#intuition[][
+  $ overline(S) = {x : g_j (x) <= 0, j = 1, 2, dots, m} $
+  ICP is equivalent to
+  $ min_x f(x) + I_(overline(S)) (x) $
+  $ A x = b $
+  where $I_(overline(S))$ is the indicator of $overline(S)$
+  $ I_(overline(S)) (x) = cases(0 quad& x in overline(S), + infinity quad& x in.not overline(S)) $
+
+  We will approximate $I_(overline(S)) (x)$ by barrier functions.
+]
+
+#definition[Barrier Function][
+
+  $S$ is the interior of $overline(S)$,
+  $ S = {x : g_j (x) < 0, j = 1, 2, dots, m} $
+  $B : S -> RR$ is continuous and $B(x) -> + infinity$ as $x in S$ approaches the boundary of $S$
+]
+#definition[Logarithmic Barrier Function][
+  $ B(x) = - sum_(j=1)^m log(-g_j (x)) $
+]
+#definition[Inverse Barrier Function][
+  $ B(x) = - sum_(j=1)^m 1/(g_j (x)) $
+]
+#strategy[Barrier Method][
+
+  $ min_x F(x) = f(x) + 1/tau B(x) $
+  $ A x = b $
+  A large $tau$ yields an accurate approximation.
+]
+#definition[Central Point & Central Path][$x^* (tau)$]
+#lemma[Suboptimality Gap of Central Point][
+
+  $x^*(tau)$ is $m/tau$-suboptimal i.e.
+  $ f(x^* (tau)) - f^* <= m/tau $
+]
+#proposition[Modified KKT Conditions][
+  + *Stationarity*
+    $ nabla f(x^*(tau)) + A^T lambda^* + sum_(j=1)^m mu_j^* nabla g_j (x^*(tau)) = 0 $
+
+  + *Nonnegativity*
+    $ mu_j^* #text(fill: red)[$>$] 0, quad j = 1, 2, dots, m $
+
+  + *Approximate Complementary Slackness*
+    $ mu_j^* g_j (x^*(tau)) = #text(fill: red)[$-1/tau$] approx 0, quad j = 1, 2, dots, m $
+
+  + *Primal Feasibility*
+    $ A (x^*(tau)) = b $
+    $ g_j (x^*(tau)) < 0, quad j = 1, 2, dots, m $
+]
+#strategy[Barrier Method][
+
+  Choose a #text(fill: red)[strictly feasible] $x_0$ s.t. $A x_0 = b$ and $g(x_0) < 0$, and $tau_0 > 0$
+
+  for $k = 0, 1, 2, dots$ do
+
+  #h(2em) $x_(k+1) <- arg min_(x : A x = b) {f(x) + 1/tau_k B(x)}$ #text(fill: red)[starting from $x_k$]
+
+  #h(2em) if $tau_k >= m/epsilon$ then
+
+  #h(2em) #h(2em) return $x_(k+1)$
+
+  #h(2em) end if
+
+  #h(2em) $tau_(k+1) <- rho tau_k$
+
+  end for
+
+]
+#strategy[Find Strictly Feasible Initial Point][
+  $ min_(x, s) s $
+  $ A x = b $
+  $ g_j (x) <= s $
+  Use the barrier method with initial point $s_0 > max_(1 <= j <= m) g_j (x_0)$ where $x_0$ is an arbitrary point that satisfies $A x_0 = b$
+]
+#strategy[Find Strictly Feasible Initial Point][
+  $ min_(x, s) f(x) - 1/tau sum_(j=1)^m log (s - g_j (x)) $
+  $ A x = b $
+  $ s = 0 $
+  Use Newton's method with infeasible start with initial point $x_0 in "dom"f inter inter.big_(j=1)^m "dom"g_i, s_0 > max_(1 <= j <= m) g_j (x_0)$
+]
+#strategy[Find Strictly Feasible Initial Point][
+  $ min_(x, s, z) f(x + z_0) - 1/tau sum_(j=1)^m log (s - g_j (x + z_j)) $
+  $ A x = b $
+  $ s = 0 $
+  $ z = (z_0, dots, z_m) = 0 $
+  Use Newton's method with infeasible start with initial point $x_0$, $z_j_0$ s.t. $x_0 + z_0_0 in "dom"f, x_0 + z_j_0 in "dom"g_j, j=1,dots, m$, $s_0 > max_(1 <= j <= m) g_j (x_0 + z_j_0)$
+]
+=
+== Dual LP
+#definition[Dual LP][
+  #columns(2)[
+    $ min_x f(x) = c^T x $
+    $ A x = b $
+    $ G x >= h $
+    #colbreak()
+    $ max_(lambda, mu) psi(lambda, mu) = b^T lambda + h^T mu $
+    $ A^T lambda + G^T mu = c $
+    $ mu >= 0 $
+  ]
+]
+#intuition[Lower Bound][
+  $ c^T x = lambda^T A x + mu^T G x >= lambda^T b + mu^T h =: psi(lambda, mu) $
+]
+== Weak and Strong Duality
+#columns(2)[
+  $ min_x f(x) = c^T x $
+  $ A x >= b $
+  #colbreak()
+  $ max_y psi(y) = b^T y $
+  $ A^T y = c $
+  $ y >= 0 $
+]
+#theorem[Weak Duality][
+  $ f^* >= psi^* $
+]
+#proof[][
+  $ c^T x = (A^T y)^T x = y^T A x >= y^T b $
+
+]
