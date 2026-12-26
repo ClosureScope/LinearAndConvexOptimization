@@ -2212,6 +2212,7 @@ $f, g_j$ are smooth and convex.
 ]
 =
 == Dual LP
+=== Dual LP
 #definition[Dual LP][
   #columns(2)[
     $ min_x f(x) = c^T x $
@@ -2226,7 +2227,7 @@ $f, g_j$ are smooth and convex.
 #intuition[Lower Bound][
   $ c^T x = lambda^T A x + mu^T G x >= lambda^T b + mu^T h =: psi(lambda, mu) $
 ]
-== Weak and Strong Duality
+=== Weak and Strong Duality
 #columns(2)[
   $ min_x f(x) = c^T x $
   $ A x >= b $
@@ -2242,3 +2243,79 @@ $f, g_j$ are smooth and convex.
   $ c^T x = (A^T y)^T x = y^T A x >= y^T b $
 
 ]
+#theorem[Strong Duality][
+
+  If either $f^*$ or $psi^*$ is finite, then strong duality holds, and there exist optimal solutions $x^*$ and $y^*$ such that
+  $ c^T x^* = f^* = psi^* = b^T y^* $
+]
+#proof[][Will follow from Slater's Theorem]
+
+#theorem[Kantorovich-Rubinstein Duality][
+  $
+    W_1 (a,b) = inf_(x in Pi(a, b)) sum_(i,j) d(x_i,y_j) x_(i j)
+    = sup_(h "is 1-Lipschitz")
+    [sum_j b_j h(y_j) - sum_i a_i h(x_i)]
+  $
+
+  $
+    W_1 (a,b) = inf_(x in Pi(a, b)) EE_((X,Y) tilde x) [d(X,Y)]
+    = sup_(h "is 1-Lipschitz")
+    [EE_(Y tilde b) [h(Y)] - EE_(X tilde a) [h(X)]]
+  $
+]
+== Lagrange Duality in General Problems
+=== Dual Function and Dual Problem
+#definition[Lagrange Dual Problem][
+  #columns(2)[
+    $ min_x f(x) $
+    $ h_i (x) = 0, i = 1, 2, dots, k $
+    $ g_j (x) <= 0, j= 1, 2, dots, m $
+    #colbreak()
+    $ max_(lambda, mu) phi(lambda, mu) $
+    $ mu >= 0 $
+  ]
+]
+#definition[Dual Function][
+  $
+    phi(lambda, mu) = inf_(x in D) cal(L)(x, lambda, mu) = inf_(x in D) (f(x) + sum_(i=1)^k lambda_i h_i (x) + sum_(j=1)^m mu_j g_j (x))
+  $
+  $D = "dom"f inter (inter.big_(i=1)^k "dom"h_i)inter (inter.big_(j=1)^m "dom"g_j)$
+]
+
+#proposition[Lower Bound for Optimal Value][
+  $ f^* >= phi(lambda, mu) $
+]
+#proof[][
+  - If $Omega = emptyset$, $f^* = + infinity$, trivially true
+  - If $Omega != emptyset$, for $mu >= 0, x in Omega$
+    $ f(x) >= f(x) + sum_(i=1)^k lambda_i h_i (x) + sum_(j=1)^m mu_j g_j (x) = cal(L)(x, lambda, mu) $
+    $
+      f^* = inf_(x in Omega)f(x) >= inf_(x in Omega) cal(L) (x, lambda, mu) >= inf_x cal(L)(x, lambda, mu) = phi(lambda, mu)
+    $
+]
+#proposition[Concavity of Dual Function][
+
+  $phi(lambda, mu)$ is always concave.
+]
+#proof[][
+  $ phi(lambda, mu) = -sup_(x in D) (-f(x) - sum_(i=1)^k lambda_i h_i (x) - sum_(j=1)^m mu_j g_j (x)) $
+  is the negative of the pointwise supremum of affine functions in $(lambda, mu)$
+]
+=== Weak and Strong Duality
+#proposition[Weak Duality][
+  $ f^* >= phi^* $
+]
+#proof[][Trivial]
+#proposition[Strong Duality][
+
+  Under some condition,
+  $ f^* = phi^* $
+]
+#definition[Optimal Duality Gap][
+  $ f^* - phi^* $
+]
+#definition[Duality Gap][
+  $ f(x) - phi(lambda, mu) $
+  is the duality gap associated with $x$ and $(lambda, mu)$
+]
+
