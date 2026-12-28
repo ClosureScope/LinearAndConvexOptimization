@@ -126,9 +126,11 @@ $ xi >= 0 $
 
 #theorem[First-Order Necessary Condition for Constrained Problems][
 
+  If $x^*$ is a local minimum,
+
   If $x^*$ is in the interior of $Omega$, then $nabla f (x^*) = 0$
 
-  otherwise, $d^T nabla f(x^*) >= 0$ for any feasible direction $d$ at $x^*$
+  Otherwise, $d^T nabla f(x^*) >= 0$ for any feasible direction $d$ at $x^*$
 ]
 == Second-Order Condition for Unconstrained Problems
 #proposition[Rayleigh Quotient][
@@ -1965,7 +1967,7 @@ $ g_j (x) <= 0, j = 1, 2, dots, m $
 
 #theorem[Convergence Analysis][Projected Gradient Descent][
 
-  $Omega$ is a nonempty convex set. $f$ is convex and $L$-smooth, $eta in (0, 1/L]$. The sequence ${x_k}$ produced by projected gradient descent satisfies $f(x_(k+1)) <= f(x_k)$ and
+  $Omega$ is a nonempty closed convex set. $f$ is convex and $L$-smooth, $eta in (0, 1/L]$, $x_0 in Omega$. The sequence ${x_k}$ produced by projected gradient descent satisfies $f(x_(k+1)) <= f(x_k)$ and
   $ f(x_k) - f(x^*) <= norm(x^* - x_0)_2^2 / (2 eta k) $
   #note[Convergence Rate][$O(1/k)$]
   If $f$ is also $m$-strongly convex,
@@ -2149,6 +2151,9 @@ $f, g_j$ are smooth and convex.
 #definition[Inverse Barrier Function][
   $ B(x) = - sum_(j=1)^m 1/(g_j (x)) $
 ]
+
+In the rest of this section, $B$ denotes the logarithmic barrier function.
+
 #strategy[Barrier Method][
 
   $ min_x F(x) = f(x) + 1/tau B(x) $
