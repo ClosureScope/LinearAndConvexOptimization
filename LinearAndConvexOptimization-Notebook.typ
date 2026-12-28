@@ -77,7 +77,7 @@ $ y_i (tilde(w)^T x_i + tilde(b)) >= 1 $
 ]
 
 Hard margin SVM requires linear separability. When not linearly separable, use soft margin SVM
-introducing slack variables $xi = (xi_1, dots, xi_n)$
+introducing slack variables $xi = (xi_1, dots, xi_m)$
 $ min_(w,b,xi) 1/2 norm(w)^2 + C sum_(i=1)^m xi_i $
 $ y_i (w^T x_i + b) >= 1 - xi_i $
 $ xi >= 0 $
@@ -114,7 +114,7 @@ $ xi >= 0 $
 ]
 #proof[][
 
-  Let $d in RR^n, t in RR$
+  Let $d in RR^n$ and take sufficiently small $t > 0$.
   $ g(t) = f(x^* + t d) $
   $ g(t) >= g(0) => (g(t) - g(0))/t >= 0 => g^' (0) >= 0 => d^T nabla f(x^*) >= 0 $
   Let $d = - nabla f(x^*)$
@@ -651,7 +651,7 @@ All norms are Euclidean norm in this section.
 
     $theta x + overline(theta) y = theta^' x + overline(theta)^' z$ where $theta^' = (theta - theta_0) / (1-theta_0)$
     $
-      f( theta f(x) + overline(theta) f(y)) &=f(theta^' x + overline(theta)^' z) <= theta^' f(x) + overline(theta)^' f(z) \ &< theta^' f(x) + overline(theta)^' ( theta_0 f(x) + overline(theta)_0 f(y)) = theta f(x) + overline(theta) f(y)
+      f(theta x + overline(theta) y) &=f(theta^' x + overline(theta)^' z) <= theta^' f(x) + overline(theta)^' f(z) \ &< theta^' f(x) + overline(theta)^' ( theta_0 f(x) + overline(theta)_0 f(y)) = theta f(x) + overline(theta) f(y)
     $
   + Similar to 2.
 ]
@@ -1165,7 +1165,7 @@ All norms are Euclidean norm in this section.
   Suppose $c^T y != 0$.
   For $abs(epsilon) < min {x_i / abs(y_i) : y_i != 0}$, $x - epsilon y$ is feasible.
 
-  By choosing the sign of $epsilon$, we can have $c^T (x - epsilon y) < c^T y$, contradicting $x$ is optimal.
+  By choosing the sign of $epsilon$, we can have $c^T (x - epsilon y) < c^T x$, contradicting $x$ is optimal.
 
   So $c^T y = 0, c^T (x - epsilon y) = c^T x$, $x - epsilon y$ is optimal.
 
@@ -1241,7 +1241,7 @@ All norms are Euclidean norm in this section.
 
   *4. Optimal Solution*
 
-  Repeat step 1, 2, 3 until all coefficients in the $f$ row are negative.
+  Repeat step 1, 2, 3 until all coefficients in the $f$ row are nonpositive.
 
 
   $
@@ -1267,12 +1267,14 @@ All norms are Euclidean norm in this section.
   Multiply some rows by $-1$ to guarantee $b >= 0$
 
   To get an initial BFS, we solve an auxiliary problem (F)
-  $ min_x 1^T y $
+  $ min_(x, y) 1^T y $
   $ mat(A, I) mat(x; y) = b $
   $ mat(x; y) >= 0 $
-  from BFS $(0, b)$ to get an optimal BFS $(x, 0)$.
+  from BFS $(0, b)$.
 
-  Then we solve (L) starting from BFS $x$.
+  If the optimal value is positive, (L) is infeasible.
+
+  If the optimal value is zero, we get an optimal BFS $(x, 0)$ and solve (L) starting from BFS $x$.
 ]
 == QP, QCQP, GP
 #definition[Quadratic Program][QP][
@@ -1288,11 +1290,12 @@ All norms are Euclidean norm in this section.
   QCQP is convex iff $Q succ.eq 0, Q_i succ.eq 0$
 ]
 #proposition[General Unconstrained QP][
-  $ min_x f(x) = 1/2 x^T Q x + b^T x + c $
+  $ min_x f(x) = 1/2 x^T Q x + b^T x + c, quad Q = Q^T $
   $ nabla f(x) = Q x + b = 0 $
   + $Q succ 0$: unique solution $x^* = - Q^(-1) b$
-  + $det Q = 0, b in "Range"(Q)$: infinitely many solutions
-  + $det Q = 0, b in.not "Range"(Q)$: no solution, $f^* = -infinity$
+  + $Q succ.eq 0, det Q = 0, b in "Range"(Q)$: infinitely many solutions
+  + $Q succ.eq 0, det Q = 0, b in.not "Range"(Q)$: no solution, $f^* = -infinity$
+  + $lambda_min(Q) < 0$: no solution, $f^* = -infinity$
 ]
 
 #definition[Monomial][
@@ -1551,7 +1554,7 @@ All norms are Euclidean norm in this section.
   By descent lemma,
   $ f(x_k - s nabla f(x_k)) - f(x_k) <= -s (1- (L s)/2) norm(nabla f (x_k))^2 $
   Minimize over $s$ on both sides,
-  $ f(x_(k+1)) - f(x_k) <= -1/(2 L) norm(nabla f (x_k)) $
+  $ f(x_(k+1)) - f(x_k) <= -1/(2 L) norm(nabla f (x_k))^2 $
   By bound on suboptimality gap,
   $ f(x_k) - f(x^*) <= 1/(2m) norm(nabla f (x_k))^2 $
   Eliminate $norm(nabla f(x_k))$
@@ -1861,7 +1864,7 @@ $ g_j (x) <= 0, j = 1, 2, dots, m $
 ]
 #theorem[KKT Conditions][
 
-  If $x^*$ is a local minimum of ICP, and it is a regular point or all active constraints are affine, then $exists lambda_1^*, dots, lambda_k^*, mu_1^*, dots, mu_k^*$
+  If $x^*$ is a local minimum of ICP, and it is a regular point or all active constraints are affine, then $exists lambda_1^*, dots, lambda_k^*, mu_1^*, dots, mu_m^*$
   + *Stationarity*
     $ nabla f(x^*) + sum_(i=1)^k lambda_i^* nabla h_i (x^*) + sum_(j=1)^m mu_j^* nabla g_j (x^*) = 0 $
 
