@@ -2327,3 +2327,34 @@ In the rest of this section, $B$ denotes the logarithmic barrier function.
   is the duality gap associated with $x$ and $(lambda, mu)$
 ]
 
+=== Slater's Condition
+Consider a convex problem,
+$ min_x f(x) $
+$ g_j (x) <= 0, j= 1, 2, dots, m $
+$ h (x) = A x - b = 0 $
+$D = "dom"f inter (inter.big_(j=1)^m "dom"g_j)$
+#definition[Slater's Condition][
+
+  The above problem is strictly feasible i.e.
+  $ exists x_0 in "int"D "s.t." g_j (x_0) < 0, A x_0 = b $
+]
+#definition[Refined Slater's Condition][
+
+  For affine $g_j$, the requirement $g_j (x_0) < 0$ can be relaxed to feasibility $g_j (x_0) <= 0$
+]
+#theorem[Slater's Theorem][
+
+  Strong duality holds under (refined) Slater's condition. Furthermore, if $phi^* > -infinity$, it is attained by some $(lambda^*, mu^*)$.
+]
+=== KKT Conditions Revisited
+#theorem[][
+
+  KKT conditions hold at $x^*$ with Lagrange multipliers $lambda^*, mu^*$ if and only if all the following conditions hold
+  + strong duality holds i.e. $f^* = phi^*$
+  + $x^*$ is a primal optimal solution i.e. $f^* = f(x^*)$
+  + $(lambda^*, mu^*)$ is a dual optimal solution i.e. $phi^* = phi(lambda^*, mu^*)$
+]
+#corollary[][
+
+  If $x^*$ is a minimum of a differentiable convex problem that satisfies (refined) Slater's condition, then the KKT conditions hold at $x^*$ with some Lagrange multipliers $lambda^*, mu^*$
+]
